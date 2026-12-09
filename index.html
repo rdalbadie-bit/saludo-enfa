@@ -105,13 +105,20 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
 /* ---------- fotos ---------- */
 .fotos{padding-top:56px}
-.polas{display:grid;gap:30px;padding:0 6px}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 0 10px;outline:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:0 22px}
+.flecha{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(15,42,79,.88);color:var(--gold2);font:600 1.7rem/1 var(--serif);display:grid;place-items:center;padding-bottom:4px;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.flecha.izq{left:2px}.flecha.der{right:2px}
+.puntos{display:flex;justify-content:center;gap:9px;margin-top:8px}
+.puntos button{width:9px;height:9px;border-radius:50%;border:0;background:#cfc6a8;padding:0;cursor:pointer;transition:background .3s,transform .3s}
+.puntos button.on{background:var(--gold);transform:scale(1.35)}
 .pola{background:#fff;padding:10px 10px 12px;box-shadow:0 8px 20px rgba(15,42,79,.2);transform:rotate(var(--r));position:relative}
 .pola::before{content:"";position:absolute;left:50%;top:-11px;width:78px;height:22px;margin-left:-39px;background:rgba(232,207,69,.6);transform:rotate(-2deg)}
 .pola img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper2)}
 .pola figcaption{font:italic 600 1.15rem/1.3 var(--serif);color:var(--navy);text-align:center;margin-top:10px}
-.pola.rev{transform:translateY(18px) rotate(var(--r))}
-.pola.rev.in{transform:rotate(var(--r))}
+.pola img{-webkit-user-drag:none;user-select:none}
 
 /* ---------- 2026 ---------- */
 .titulo{text-align:center;margin-bottom:26px}
@@ -214,30 +221,32 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
   <section class="sec fotos">
     <div class="titulo"><div class="sup">Aprender juntos</div><h2>Un año de equipos que aprenden</h2></div>
-    <div class="polas">
-      <figure class="pola rev" style="--r:-2.5deg">
-        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="Capacitador frente a un equipo con computadores" loading="lazy">
-        <figcaption>Capacitación a la medida <em class="ejemplo">foto ficticia</em></figcaption>
-      </figure>
-      <figure class="pola rev" style="--r:2deg">
-        <img src="https://images.unsplash.com/photo-1700241956197-0b13f96fd69e?auto=format&fit=crop&w=700&q=70" alt="Equipo de trabajo reunido alrededor de una mesa" loading="lazy">
-        <figcaption>Equipos que trabajan juntos <em class="ejemplo">foto ficticia</em></figcaption>
-      </figure>
-      <figure class="pola rev" style="--r:-1.5deg">
-        <img src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&fit=crop&w=700&q=70" alt="Presentación a colegas en una oficina moderna" loading="lazy">
-        <figcaption>Aprendizaje que se aplica <em class="ejemplo">foto ficticia</em></figcaption>
-      </figure>
+    <div class="car" id="car">
+      <div class="track" id="track" tabindex="0" aria-label="Fotos del año">
+        <figure class="slide"><div class="pola" style="--r:-2deg">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="Capacitador frente a un equipo con computadores" draggable="false">
+          <figcaption>Capacitación a la medida <em class="ejemplo">foto ficticia</em></figcaption></div></figure>
+        <figure class="slide"><div class="pola" style="--r:1.5deg">
+          <img src="https://images.unsplash.com/photo-1700241956197-0b13f96fd69e?auto=format&fit=crop&w=700&q=70" alt="Equipo de trabajo reunido alrededor de una mesa" draggable="false">
+          <figcaption>Equipos que trabajan juntos <em class="ejemplo">foto ficticia</em></figcaption></div></figure>
+        <figure class="slide"><div class="pola" style="--r:-1.2deg">
+          <img src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&fit=crop&w=700&q=70" alt="Presentación a colegas en una oficina moderna" draggable="false">
+          <figcaption>Aprendizaje que se aplica <em class="ejemplo">foto ficticia</em></figcaption></div></figure>
+      </div>
+      <button class="flecha izq" id="prev" aria-label="Foto anterior" type="button">&#8249;</button>
+      <button class="flecha der" id="next" aria-label="Foto siguiente" type="button">&#8250;</button>
+      <div class="puntos" id="puntos"></div>
     </div>
   </section>
 
   <section class="sec cifras" style="margin-top:0">
     <div class="titulo"><div class="sup" style="color:var(--gold2)">Mirada al año</div><h2>ENFA en 2026</h2></div>
     <div class="nums">
-      <div><b>24</b><span>titulados en la ceremonia del 26 de noviembre</span></div>
-      <div><b>00</b><span>empresas capacitadas<em class="ejemplo">ejemplo</em></span></div>
-      <div><b>000</b><span>horas de formación impartidas<em class="ejemplo">ejemplo</em></span></div>
+      <div><b>32ª</b><span>ceremonia de titulación</span></div>
+      <div><b>0.000</b><span>horas de soporte en campus virtuales<em class="ejemplo">ejemplo</em></span></div>
+      <div><b>0.000</b><span>horas de capacitación<em class="ejemplo">ejemplo</em></span></div>
     </div>
-    <p class="nota">Salvo los titulados, las cifras son de ejemplo y se reemplazarán por datos reales.</p>
+    <p class="nota">Las cifras de horas son de ejemplo y se reemplazarán por datos reales.</p>
   </section>
 
   <section class="sec">
@@ -302,6 +311,31 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
   // modo final: oculta la barra de maqueta y las etiquetas "ejemplo" (agregar ?final al link)
   if(q.has('final')) document.body.classList.add('final');
+
+  // carrusel de fotos: avanza solo cada 2 s, se detiene con el dedo (o el mouse) encima
+  (function(){
+    var AUTO_MS = 2000;
+    var track = $('track'), slides = track.children, n = slides.length;
+    var puntos = $('puntos'), dots = [], pos = 0, tocando = false, pausaHasta = 0, visible = false;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for(var i=0;i<n;i++){ (function(i){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Foto '+(i+1)); d.addEventListener('click', function(){ ir(i); pausa(7000); }); puntos.appendChild(d); dots.push(d); })(i); }
+    function marca(){ dots.forEach(function(d,i){ d.classList.toggle('on', i===pos); }); }
+    function ir(i){ pos = (i + n) % n; track.scrollTo({ left: pos * track.clientWidth, behavior: 'smooth' }); marca(); }
+    function pausa(ms){ pausaHasta = Date.now() + ms; }
+    $('next').addEventListener('click', function(){ ir(pos+1); pausa(7000); });
+    $('prev').addEventListener('click', function(){ ir(pos-1); pausa(7000); });
+    track.addEventListener('touchstart', function(){ tocando = true; }, {passive:true});
+    track.addEventListener('touchend', function(){ tocando = false; pausa(3000); }, {passive:true});
+    track.addEventListener('touchcancel', function(){ tocando = false; pausa(3000); }, {passive:true});
+    track.addEventListener('mouseenter', function(){ tocando = true; });
+    track.addEventListener('mouseleave', function(){ tocando = false; pausa(1000); });
+    track.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'){ ir(pos+1); pausa(7000); } if(e.key==='ArrowLeft'){ ir(pos-1); pausa(7000); } });
+    var t = null;
+    track.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(function(){ var p = Math.round(track.scrollLeft / track.clientWidth); if(p !== pos){ pos = p; marca(); } }, 120); }, {passive:true});
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.5}).observe(track); } else { visible = true; }
+    setInterval(function(){ if(reduce || !visible || tocando || Date.now() < pausaHasta) return; ir(pos+1); }, AUTO_MS);
+    marca();
+  })();
 
   // aparición al desplazar
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.15}) : null;
