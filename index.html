@@ -317,6 +317,14 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   }
   if(codigo) document.getElementById('aviso-registro').hidden = false;
   document.querySelectorAll('.cierre .btn').forEach(function(b){ b.addEventListener('click', function(){ avisa('contacto', b.classList.contains('oro') ? 'WhatsApp' : 'Correo'); }); });
+  // remitente: &de=Nombre firma la carta y aparece en el sobre
+  var de = (q.get('de') || '').replace(/[<>]/g,'').trim().slice(0,60);
+  if(de){
+    var firma = document.querySelector('.firma');
+    firma.firstChild.nodeValue = de;
+    firma.querySelector('small').textContent = 'ENFA Escuela de Negocios · OTEC acreditado por SENCE';
+    document.querySelector('.esq').textContent = 'Un saludo de ' + de;
+  }
   function aplica(t){
     if(!VAR[t]) t = 'neutro';
     $('carta-titulo').textContent = VAR[t].t;
