@@ -290,6 +290,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
       Av. Bellavista 0379, Providencia<br>
       +569 9441 9258 · (562) 2732 5394<br>
       <a href="mailto:admision@enfa.cl">admision@enfa.cl</a> · <a href="https://www.enfa.cl">www.enfa.cl</a>
+      <div id="aviso-registro" hidden style="margin-top:14px;font-size:.68rem;opacity:.75">Registramos la apertura de este saludo para fines de seguimiento.</div>
     </div>
   </section>
 </div>
@@ -305,6 +306,18 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   var $ = function(id){ return document.getElementById(id); };
 
   var para = (q.get('para') || '').replace(/[<>]/g,'').slice(0,60) || 'Laboratorios Ejemplo S.A.';
+  // registro de aperturas: solo si el link trae el código del invitado
+  var API = 'https://script.google.com/macros/s/AKfycbwg6D_9ednGvnJoFXqPnGpg2_73NNIYXRt8TYGTQaBTkzDqRVCmKE4uIdE5U4BwPCPm/exec';
+  var codigo = q.get('c') || '';
+  if(!/^k[0-9a-f]{7}$/.test(codigo)) codigo = '';
+  var avisado = false;
+  function avisa(accion, medio){
+    if(!codigo) return;
+    var cuerpo = JSON.stringify({accion: accion, codigo: codigo, medio: medio});
+    try { if(!(navigator.sendBeacon && navigator.sendBeacon(API, cuerpo))) fetch(API, {method:'POST', mode:'no-cors', keepalive:true, body:cuerpo}); } catch(e) {}
+  }
+  if(codigo) document.getElementById('aviso-registro').hidden = false;
+  document.querySelectorAll('.cierre .btn').forEach(function(b){ b.addEventListener('click', function(){ avisa('contacto', b.classList.contains('oro') ? 'WhatsApp' : 'Correo'); }); });
   function aplica(t){
     if(!VAR[t]) t = 'neutro';
     $('carta-titulo').textContent = VAR[t].t;
@@ -369,6 +382,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   function abre(){
     if(intro.classList.contains('flipped')) return;
     intro.classList.add('flipped');            // el sobre gira y muestra el sello
+    if(!avisado){ avisado = true; avisa('abrio'); }   // solo con un toque real, nunca al cargar
     setTimeout(function(){ intro.classList.add('open'); }, 950);   // se abre la solapa
     setTimeout(entra, 3300);
   }
