@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Enviar saludo · ENFA</title>
+<link rel="icon" type="image/png" href="img/isotipo.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#0F2A4F;color:#fff;font:1.05rem/1.55 system-ui,sans-serif;text-align:center;padding:48px 22px}
+  img{width:76px;display:block;margin:0 auto 22px;background:#F6F1E5;border-radius:14px;padding:10px}
+  .caja{max-width:420px;margin:0 auto}
+  .msg{background:#F6F1E5;color:#1d2433;border-radius:14px;padding:18px;text-align:left;margin:18px 0 24px;white-space:pre-wrap;overflow-wrap:anywhere}
+  a.btn{display:block;background:#25D366;color:#06351a;font-weight:700;text-decoration:none;border-radius:99px;padding:17px}
+  small{display:block;margin-top:16px;color:#b9c6dd}
+</style>
+</head>
+<body>
+<div class="caja">
+  <img src="img/isotipo.png" alt="ENFA">
+  <h1 id="titulo">Enviar saludo</h1>
+  <div class="msg" id="msg" hidden></div>
+  <a class="btn" id="btn" hidden rel="noopener noreferrer">Enviar por WhatsApp</a>
+  <small id="nota"></small>
+</div>
+<script>
+// Los datos vienen despues del # (no llegan a ningun servidor).
+// NADA se registra al abrir la pagina: Google abre los links de la planilla por su cuenta.
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbwg6D_9ednGvnJoFXqPnGpg2_73NNIYXRt8TYGTQaBTkzDqRVCmKE4uIdE5U4BwPCPm/exec';
+  var q = new URLSearchParams(location.hash.slice(1));
+  var codigo = q.get('c') || '', fono = q.get('n') || '', texto = q.get('t') || '';
+  var $ = function(id){ return document.getElementById(id); };
+  if(!/^k[0-9a-f]{7}$/.test(codigo) || !/^\d{10,15}$/.test(fono) || !texto){
+    $('titulo').textContent = 'Link incompleto';
+    $('nota').textContent = 'Revisa el celular en la planilla y vuelve a tocar Enviar.';
+    return;
+  }
+  $('msg').textContent = texto; $('msg').hidden = false;
+  var btn = $('btn');
+  btn.href = 'https://wa.me/' + fono + '?text=' + encodeURIComponent(texto);
+  btn.hidden = false;
+  $('nota').textContent = 'Para +' + fono + '. Al tocar el botón queda marcado como enviado en la planilla.';
+  btn.addEventListener('click', function(){
+    var cuerpo = JSON.stringify({accion:'enviada', codigo:codigo, toque:1});
+    try { if(!(navigator.sendBeacon && navigator.sendBeacon(API, cuerpo))) fetch(API, {method:'POST', mode:'no-cors', keepalive:true, body:cuerpo}); } catch(e) {}
+  });
+})();
+</script>
+</body>
+</html>
