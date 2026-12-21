@@ -327,11 +327,13 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
     document.querySelector('.esq').textContent = 'Un saludo de ' + de;
   }
   var tipoActual = 'neutro';
+  var p2Comun = document.getElementById('carta-p2').textContent;
   function aplica(t){
     if(!VAR[t]) t = 'neutro';
     tipoActual = t;
     $('carta-titulo').textContent = VAR[t].t;
     $('carta-var').textContent = VAR[t].x;
+    $('carta-p2').textContent = VAR[t].p2 || p2Comun;
     document.querySelectorAll('#demo button[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.t===t); });
   }
   // textos de la carta desde la pestaña Mensaje de la planilla; si falla quedan los de la página
@@ -339,8 +341,9 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(!d || !d.ok) return;
-      Object.keys(VAR).forEach(function(k){ if(d[k]){ if(d[k].t) VAR[k].t = d[k].t; if(d[k].x) VAR[k].x = d[k].x; } });
-      [['carta-p2',d.p2],['carta-p3',d.p3],['carta-cierre',d.cierre]].forEach(function(p){ if(p[1]) $(p[0]).textContent = p[1]; });
+      if(d.p2) p2Comun = d.p2;
+      Object.keys(VAR).forEach(function(k){ if(d[k]){ if(d[k].t) VAR[k].t = d[k].t; if(d[k].x) VAR[k].x = d[k].x; if(d[k].p2) VAR[k].p2 = d[k].p2; } });
+      [['carta-p3',d.p3],['carta-cierre',d.cierre]].forEach(function(p){ if(p[1]) $(p[0]).textContent = p[1]; });
       aplica(tipoActual);
     }).catch(function(){});
   $('sobre-para').textContent = para;
