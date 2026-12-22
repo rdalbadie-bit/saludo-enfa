@@ -201,7 +201,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 @media (prefers-reduced-motion:reduce){.polvo,.reflejo,.red path{display:none}.caja-luz,.luz{opacity:.4}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="css/final.css?v=1">
+<link rel="stylesheet" href="css/final.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body class="locked">
@@ -351,9 +351,8 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   <section class="final" id="final">
     <div class="escena">
       <i class="haz"></i>
+      <img class="caja" src="img/caja-portada.jpg" alt="">
       <canvas class="atras" aria-hidden="true"></canvas>
-      <img class="pino izq" src="img/pino-izq.jpg" alt="" loading="lazy">
-      <img class="pino der" src="img/pino-der.jpg" alt="" loading="lazy">
       <canvas class="tres" role="img" aria-label="Caja de regalo que se abre y libera el número 2027"></canvas>
       <canvas class="delante" aria-hidden="true"></canvas>
       <i class="velo"></i>
@@ -569,6 +568,6 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   if(q.has('abierto')) { intro.classList.add('flipped','open'); }
 })();
 </script>
-<script src="js/final.js?v=2"></script>
+<script src="js/final.js?v=3"></script>
 </body>
 </html>

@@ -59,10 +59,6 @@
 
     var oro = new THREE.MeshStandardMaterial({ color: 0xffc557, metalness: 1, roughness: .24, emissive: 0x6b3f00, emissiveIntensity: .35 });
     var canto = new THREE.MeshStandardMaterial({ color: 0xd89a2b, metalness: 1, roughness: .32, emissive: 0x4a2a00, emissiveIntensity: .4 });
-    var azul = new THREE.MeshStandardMaterial({ color: 0x0b2f7d, metalness: .35, roughness: .5 });
-    var forro = new THREE.MeshStandardMaterial({ color: 0xe8b552, metalness: .85, roughness: .4, emissive: 0xc07a12, emissiveIntensity: 0, side: THREE.DoubleSide });
-    var saten = new THREE.MeshStandardMaterial({ color: 0x1148b8, metalness: .65, roughness: .28, side: THREE.DoubleSide, emissive: 0x04123a });
-
     /* ---- número 2027 ---- */
     var geo = new TextGeometry('2027', { font: fuente, size: 3, height: .8, curveSegments: 10, bevelEnabled: true, bevelThickness: .1, bevelSize: .055, bevelSegments: 4 });
     geo.computeBoundingBox(); geo.center();
@@ -73,58 +69,7 @@
     numero.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 40), filo));
     mundo.add(numero);
 
-    /* ---- caja ---- */
-    var caja = new THREE.Group(); caja.position.set(0, -2.65, 0); caja.rotation.set(.2, .3, 0); caja.scale.setScalar(.9); mundo.add(caja);
-    var AN = 3.9, AL = 2.1, FO = 2.7;
-    function pieza(w, h, d, mat, x, y, z, padre){ var p = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); p.position.set(x, y, z); (padre || caja).add(p); return p; }
-    pieza(AN, AL, .08, azul, 0, 0, FO/2); pieza(AN, AL, .08, azul, 0, 0, -FO/2);
-    pieza(.08, AL, FO, azul, -AN/2, 0, 0); pieza(.08, AL, FO, azul, AN/2, 0, 0);
-    pieza(AN, .08, FO, azul, 0, -AL/2, 0);
-    var borde = new THREE.MeshStandardMaterial({ color: 0xffcf6a, metalness: 1, roughness: .25, emissive: 0xffa21f, emissiveIntensity: 0 });
-    [-1, 1].forEach(function(a){
-      [-1, 1].forEach(function(b){
-        pieza(.1, AL + .1, .1, borde, a*AN/2, 0, b*FO/2);
-      });
-      pieza(AN, .09, .09, borde, 0, a*AL/2, FO/2); pieza(AN, .09, .09, borde, 0, a*AL/2, -FO/2);
-      pieza(.09, .09, FO, borde, -AN/2, a*AL/2, 0); pieza(.09, .09, FO, borde, AN/2, a*AL/2, 0);
-    });
-    var fondoLuz = new THREE.MeshBasicMaterial({ color: 0xfff1c4, transparent: true, opacity: 0 });
-    var luzDentro = new THREE.Mesh(new THREE.PlaneGeometry(AN - .15, FO - .15), fondoLuz);
-    luzDentro.rotation.x = -Math.PI/2; luzDentro.position.y = AL/2 - .12; caja.add(luzDentro);
-    // tapa en dos hojas, con bisagra a cada lado
-    var hojas = [-1, 1].map(function(lado){
-      var bisagra = new THREE.Group(); bisagra.position.set(lado*AN/2, AL/2 + .06, 0); caja.add(bisagra);
-      var x = -lado*AN/4;
-      pieza(AN/2, .1, FO + .1, azul, x, 0, 0, bisagra);
-      var f = new THREE.Mesh(new THREE.PlaneGeometry(AN/2 - .1, FO - .05), forro); f.rotation.x = Math.PI/2; f.position.set(x, -.056, 0); bisagra.add(f);
-      pieza(AN/2, .12, .07, borde, x, 0, FO/2 + .05, bisagra); pieza(AN/2, .12, .07, borde, x, 0, -FO/2 - .05, bisagra);
-      pieza(.07, .12, FO + .17, borde, -lado*AN/2, 0, 0, bisagra);
-      pieza(AN/2, .03, .42, saten, x, .065, 0, bisagra);
-      return { g: bisagra, lado: lado };
-    });
-    // cintas de satén
-    function cinta(puntos, fase){
-      var curva = new THREE.CatmullRomCurve3(puntos.map(function(p){ return new THREE.Vector3(p[0], p[1], p[2]); }));
-      var N = 48, g = new THREE.PlaneGeometry(1, 1, N, 1), pos = g.attributes.position, base = [];
-      for(var i = 0; i <= N; i++){
-        var u = i/N, c = curva.getPoint(u), t = curva.getTangent(u);
-        var lado = new THREE.Vector3(-t.y, t.x, .55).normalize().multiplyScalar(.29 + .05*Math.sin(u*7));
-        base.push([c.clone().add(lado), c.clone().sub(lado)]);
-      }
-      var m = new THREE.Mesh(g, saten); caja.add(m);
-      return function(t){
-        for(var i = 0; i <= N; i++){
-          var dy = Math.sin(t*1.3 + i*.22 + fase) * .09 * (i/N);
-          pos.setXYZ(i, base[i][0].x, base[i][0].y + dy, base[i][0].z);
-          pos.setXYZ(i + N + 1, base[i][1].x, base[i][1].y + dy, base[i][1].z);
-        }
-        pos.needsUpdate = true; g.computeVertexNormals();
-      };
-    }
-    var cintas = [
-      cinta([[-.9,1.1,1.45],[-1.7,.95,1.7],[-2.1,.1,1.75],[-2.45,-.85,1.9],[-3.1,-1.05,2],[-3.9,-.8,1.5]], 0),
-      cinta([[.95,1.1,1.45],[1.75,.9,1.75],[2.05,-.1,1.7],[2.5,-.95,1.9],[3.3,-.8,1.8],[4.1,-1.15,1.3]], 2)
-    ];
+    var foto = escena.querySelector('.caja');
 
     /* ---- capas 2D: red, partículas, luces y fuegos ---- */
     var ca = atras.getContext('2d'), cd = delante.getContext('2d'), W = 0, H = 0;
@@ -148,7 +93,7 @@
     var suave = function(p){ return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2; };
 
     // red: nodos en anillos alrededor del número
-    var nodos = [[.5,.585]];
+    var nodos = [[.605,.625]];
     [[.04,.34],[.12,.26],[.27,.215],[.42,.235],[.58,.235],[.73,.215],[.89,.255],[.96,.34],[.9,.44],[.79,.5],[.66,.545],[.34,.545],[.21,.5],[.1,.43],
      [.2,.36],[.35,.47],[.65,.47],[.8,.36],[.43,.55],[.57,.55],[.29,.28],[.71,.28],[.5,.46]].forEach(function(p){ nodos.push(p); });
     var lazos = [];
@@ -169,9 +114,9 @@
       ca.clearRect(0,0,W,H); ca.globalCompositeOperation = 'lighter';
       var col = tramo(t, 2.3, 3.6);
       if(col){ // columna de energía desde la caja
-        var g = ca.createLinearGradient(0, H*.625, 0, H*.3);
+        var g = ca.createLinearGradient(0, H*.63, 0, H*.3);
         g.addColorStop(0,'rgba(255,214,130,' + (.75*col*(.85 + .15*Math.sin(t*2.1))) + ')'); g.addColorStop(1,'rgba(255,180,60,0)');
-        ca.fillStyle = g; ca.beginPath(); ca.moveTo(W*.34, H*.62); ca.lineTo(W*.66, H*.62); ca.lineTo(W*.86, H*.3); ca.lineTo(W*.14, H*.3); ca.closePath();
+        ca.fillStyle = g; ca.beginPath(); ca.moveTo(W*.47, H*.63); ca.lineTo(W*.74, H*.63); ca.lineTo(W*.86, H*.3); ca.lineTo(W*.14, H*.3); ca.closePath();
         ca.filter = 'blur(10px)'; ca.fill(); ca.filter = 'none';
       }
       var crece = tramo(t, 3, 5.6);
@@ -191,7 +136,7 @@
       if(crece) for(var f = 0; f < 5; f++){
         ca.strokeStyle = 'rgba(255,215,130,' + (.28*crece) + ')'; ca.lineWidth = 1.3; ca.beginPath();
         for(var s = 0; s <= 30; s++){
-          var u = s/30, x = W*(.5 + Math.sin(u*5 + t*(.8 + f*.13) + f*1.26)*.19*u), y = H*(.615 - .28*u*crece);
+          var u = s/30, x = W*(.5 + .105*(1 - u) + Math.sin(u*5 + t*(.8 + f*.13) + f*1.26)*.19*u), y = H*(.625 - .29*u*crece);
           s ? ca.lineTo(x, y) : ca.moveTo(x, y);
         }
         ca.stroke();
@@ -202,10 +147,10 @@
       cd.clearRect(0,0,W,H); cd.globalCompositeOperation = 'lighter';
       var p = tramo(t, 2.4, 3.6);
       if(p){
-        brillo(cd, champan, W*.5, H*.61, W*.55*p*(.9 + .1*Math.sin(t*2.3)), .6*p);
+        brillo(cd, champan, W*.605, H*.625, W*.5*p*(.9 + .1*Math.sin(t*2.3)), .6*p);
         polvo.forEach(function(g){
           var u = (g.f + t*g.v) % 1;
-          brillo(cd, chispa, W*(.5 + g.x*(.1 + .3*u) + Math.sin(t + g.o)*.015), H*(.612 - u*.4), g.s*(1 - u*.5), p*Math.sin(u*Math.PI)*.95);
+          brillo(cd, chispa, W*(.605 - .105*u + g.x*(.09 + .31*u) + Math.sin(t + g.o)*.015), H*(.628 - u*.41), g.s*(1 - u*.5), p*Math.sin(u*Math.PI)*.95);
         });
       }
       luces.forEach(function(l){
@@ -233,11 +178,8 @@
       var luzGeneral = .25 + .75*tramo(t, 1, 2.2);
       cielo.intensity = .55*luzGeneral; sol.intensity = 1.2*luzGeneral; r.toneMappingExposure = .55 + .55*luzGeneral;
       var encendido = tramo(t, 1.7, 2.6), abre = suave(tramo(t, 2.1, 3.5));
-      borde.emissiveIntensity = encendido*(.55 + .2*Math.sin(t*1.7));
-      fondoLuz.opacity = abre*.95; forro.emissiveIntensity = abre*(.55 + .08*Math.sin(t*2));
-      hojas.forEach(function(h){ h.g.rotation.z = -h.lado*2.45*abre; });
-      boca.position.set(0, -1.45, .4); boca.intensity = abre*(22 + 3*Math.sin(t*2.4));
-      cintas.forEach(function(f){ f(t); });
+      foto.style.filter = 'brightness(' + (.22 + .38*encendido + .4*abre + .06*abre*Math.sin(t*2.2)) + ')';
+      boca.position.set(.95, -2, .6); boca.intensity = abre*(22 + 3*Math.sin(t*2.4));
 
       var sube = suave(tramo(t, 3.4, 6.2));
       numero.visible = t > 3.4;
