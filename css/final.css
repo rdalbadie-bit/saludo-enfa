@@ -13,8 +13,8 @@
 .escena .frase2{top:11.2%;font:italic 600 8.4cqw/1.08 var(--serif)}
 .escena .frase2 span{background:linear-gradient(100deg,#c99a3d 20%,#ffe9a8 38%,#fff8dc 46%,#f0c566 56%,#c99a3d 75%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:metal 6s linear infinite;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
 @keyframes metal{from{background-position:100% 0}to{background-position:-60% 0}}
-.escena .saludo{top:79.5%;font:italic 500 7.6cqw/1.12 var(--serif)}
-.escena .sello{left:31%;width:38%;top:89.2%}
+.escena .saludo{top:79%;font:italic 500 7.6cqw/1.12 var(--serif)}
+.escena .sello{left:31%;width:38%;top:91.4%}
 .frase1,.frase2,.saludo,.sello{opacity:0;transform:translateY(12px);filter:brightness(2.2) blur(3px);transition:opacity 1.3s,transform 1.3s,filter 1.8s}
 .escena.f2 .frase1,.escena.f3 .frase2,.escena.f4 .saludo,.escena.f5 .sello{opacity:1;transform:none;filter:none}
 .respaldo{display:none}
