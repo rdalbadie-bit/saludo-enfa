@@ -258,11 +258,12 @@
     var T = 0, previo = null, activo = false;
     function paso(ahora){
       if(!visible || document.hidden){ activo = false; previo = null; return; }
-      var dt = previo === null ? 0 : Math.min(.05, (ahora - previo)/1000); previo = ahora;
+      var dt = previo === null ? 0 : Math.min(.25, (ahora - previo)/1000); previo = ahora;
       T += dt; cuadro(T, dt); requestAnimationFrame(paso);
     }
     lista = function(){ if(!activo && fijo === null && !document.body.classList.contains('locked')){ activo = true; requestAnimationFrame(paso); } };
     medir();
+    r.compile(mundo, camara); // evita un tirón cuando aparece el número
     window.addEventListener('resize', function(){ medir(); if(!activo) cuadro(fijo === null ? T : fijo, 0); });
     document.addEventListener('visibilitychange', function(){ if(visible) lista(); });
     if(fijo !== null){ for(var k = Math.max(0, fijo - 2); k < fijo; k += .05) cuadro(k, .05); cuadro(fijo, .05); }
