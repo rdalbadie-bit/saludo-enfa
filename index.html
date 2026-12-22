@@ -358,7 +358,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
       aplica(tipoActual);
     }).catch(function(){});
   $('sobre-para').textContent = para;
-  var hp = $('para-hero'); hp.textContent = 'Con cariño, para'; var b = document.createElement('b'); b.textContent = para; hp.appendChild(b);
+  var hp = $('para-hero'); hp.textContent = 'Con especial dedicación para'; var b = document.createElement('b'); b.textContent = para; hp.appendChild(b);
   aplica(q.get('t') || 'neutro');
   document.querySelectorAll('#demo button[data-t]').forEach(function(b){ b.addEventListener('click', function(){ aplica(b.dataset.t); }); });
 
