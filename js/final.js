@@ -201,7 +201,7 @@
     function paso(ahora){
       if(!visible || document.hidden){ activo = false; previo = null; return; }
       var dt = previo === null ? 0 : Math.min(.25, (ahora - previo)/1000); previo = ahora;
-      T += dt; cuadro(T, dt); requestAnimationFrame(paso);
+      dt *= 1.3; T += dt; cuadro(T, dt); requestAnimationFrame(paso); // ritmo 30% mÃ¡s Ã¡gil
     }
     lista = function(){ if(!activo && fijo === null && !document.body.classList.contains('locked')){ activo = true; requestAnimationFrame(paso); } };
     medir();
