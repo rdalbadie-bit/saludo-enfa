@@ -18,7 +18,7 @@
 <meta property="og:locale" content="es_CL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0F2A4F; --navy2:#1B3A6B; --gold:#C9A832; --gold2:#E8CF45;
@@ -152,7 +152,9 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
 /* ---------- cierre ---------- */
 .cierre{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;text-align:center;padding:54px 26px 40px}
-.cierre h2{font:italic 600 2.1rem/1.15 var(--serif)}
+.cierre h2{font:italic 500 1.78rem/1.15 var(--serif);opacity:.92}
+.cierre p.destaca{margin:14px auto 26px;max-width:340px;text-wrap:balance;font:700 2.15rem/1.12 var(--serif);background:linear-gradient(90deg,#e8cf45,#fff7c2,#5fd4ff,#7df0a8,#ff9d6c,#e8cf45);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:recorre 5s linear infinite}
+@keyframes recorre{from{background-position:100% 0}to{background-position:-50% 0}}
 .cierre p{margin:12px auto 24px;max-width:320px;color:#d7deea}
 .btn{display:block;margin:0 auto 12px;max-width:320px;padding:15px 18px;border-radius:99px;font:600 .82rem/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center}
 .btn.oro{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 6px 16px rgba(0,0,0,.3)}
@@ -355,7 +357,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
   <section class="cierre">
     <h2>La tecnología cambia las reglas.</h2>
-    <p>La preparación marca la diferencia.</p>
+    <p class="destaca">La preparación marca la diferencia.</p>
     <a class="btn oro" href="https://wa.me/56994419258?text=Hola%2C%20les%20escribo%20por%20el%20saludo%20de%20ENFA." target="_blank" rel="noopener">Escribir por WhatsApp</a>
     <a class="btn borde" href="mailto:admision@enfa.cl?subject=Capacitaci%C3%B3n%202027">Enviar un correo</a>
     <div class="pie">
