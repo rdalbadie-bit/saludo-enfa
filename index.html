@@ -150,15 +150,6 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 .card h3 i{font:600 1rem/1 var(--serif);font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;flex:none}
 .card p{margin-top:8px;font-size:1.02rem;color:#3b4252}
 
-/* ---------- cierre ---------- */
-.cierre{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;text-align:center;padding:54px 26px 40px}
-.cierre h2{font:italic 500 1.78rem/1.15 var(--serif);opacity:.92}
-.cierre p.destaca{margin:14px auto 26px;max-width:340px;text-wrap:balance;font:700 2.15rem/1.12 var(--serif);background:linear-gradient(90deg,#e8cf45,#fff7c2,#5fd4ff,#7df0a8,#ff9d6c,#e8cf45);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:recorre 5s linear infinite}
-@keyframes recorre{from{background-position:100% 0}to{background-position:-50% 0}}
-.cierre p{margin:12px auto 24px;max-width:320px;color:#d7deea}
-.btn{display:block;margin:0 auto 12px;max-width:320px;padding:15px 18px;border-radius:99px;font:600 .82rem/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center}
-.btn.oro{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 6px 16px rgba(0,0,0,.3)}
-.btn.borde{border:1.5px solid var(--gold);color:var(--gold2)}
 .pie{margin-top:34px;padding-top:22px;border-top:1px solid rgba(232,207,69,.35);font:500 .78rem/1.7 var(--ui);color:#b9c6dd}
 .pie b{display:block;font:600 .8rem/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:6px}
 .pie a{color:var(--gold2);text-decoration:none}
@@ -210,6 +201,8 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 @media (prefers-reduced-motion:reduce){.polvo,.reflejo,.red path{display:none}.caja-luz,.luz{opacity:.4}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="css/final.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body class="locked">
 
@@ -355,17 +348,35 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
     </div>
   </section>
 
-  <section class="cierre">
-    <h2>La tecnología cambia las reglas.</h2>
-    <p class="destaca">La preparación marca la diferencia.</p>
-    <a class="btn oro" href="https://wa.me/56994419258?text=Hola%2C%20les%20escribo%20por%20el%20saludo%20de%20ENFA." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-    <a class="btn borde" href="mailto:admision@enfa.cl?subject=Capacitaci%C3%B3n%202027">Enviar un correo</a>
-    <div class="pie">
-      <b>ENFA Escuela de Negocios</b>
-      Av. Bellavista 0379, Providencia<br>
-      +569 9441 9258 · (562) 2732 5394<br>
-      <a href="mailto:admision@enfa.cl">admision@enfa.cl</a> · <a href="https://www.enfa.cl">www.enfa.cl</a>
-      <div id="aviso-registro" hidden style="margin-top:14px;font-size:.68rem;opacity:.75">Registramos la apertura de este saludo para fines de seguimiento.</div>
+  <section class="final" id="final">
+    <div class="escena">
+      <i class="haz"></i>
+      <canvas class="atras" aria-hidden="true"></canvas>
+      <img class="pino izq" src="img/pino-izq.jpg" alt="" loading="lazy">
+      <img class="pino der" src="img/pino-der.jpg" alt="" loading="lazy">
+      <canvas class="tres" role="img" aria-label="Caja de regalo que se abre y libera el número 2027"></canvas>
+      <canvas class="delante" aria-hidden="true"></canvas>
+      <i class="velo"></i>
+      <p class="frase1">El conocimiento es poder.</p>
+      <p class="frase2"><span>Saber aplicarlo es<br>ventaja competitiva.</span></p>
+      <p class="saludo">¡Feliz Navidad y un<br>extraordinario 2027!</p>
+      <img class="sello" src="img/logo-blanco.png" alt="ENFA Escuela de Negocios">
+      <img class="respaldo" src="img/final2027.jpg" loading="lazy" alt="El conocimiento es poder. Saber aplicarlo es ventaja competitiva. 2027. ¡Feliz Navidad y un extraordinario 2027! ENFA Escuela de Negocios.">
+    </div>
+    <div class="final-pie">
+      <h2>Sigamos construyendo el futuro juntos.</h2>
+      <nav class="iconos" aria-label="Contacto">
+        <a class="icono" data-canal="WhatsApp" aria-label="WhatsApp" href="https://wa.me/56994419258?text=Hola%2C%20les%20escribo%20por%20el%20saludo%20de%20ENFA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.6A8.6 8.6 0 1 1 8.1 19.2z"/><path d="M8.8 8.1c.3-.5 1-.6 1.3 0l.8 1.8-.8 1c.8 1.6 1.9 2.6 3.4 3.3l.9-1 1.9.9c.1 1-.7 1.9-1.9 1.9-3 0-7-3.900-7-6.700 0-.400.500-.700 1.400-1.200z"/></svg></a>
+        <a class="icono" data-canal="Correo" aria-label="Correo electrónico" href="mailto:admision@enfa.cl?subject=Capacitaci%C3%B3n%202027"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.500l8.500 6.500 8.500-6.500"/></svg></a>
+        <a class="icono" aria-label="Sitio web" href="https://www.enfa.cl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.600 5.500 3.600 9s-1.100 6.500-3.600 9c-2.500-2.500-3.600-5.500-3.600-9S9.500 5.500 12 3z"/></svg></a>
+      </nav>
+      <div class="pie">
+        <b>ENFA Escuela de Negocios</b>
+        Av. Bellavista 0379, Providencia<br>
+        +56 9 9441 9258 · +56 2 2732 5394<br>
+        <a href="mailto:admision@enfa.cl">admision@enfa.cl</a> · <a href="https://www.enfa.cl">www.enfa.cl</a>
+        <div id="aviso-registro" hidden style="margin-top:14px;font-size:.68rem;opacity:.75">Registramos la apertura de este saludo para fines de seguimiento.</div>
+      </div>
     </div>
   </section>
 </div>
@@ -392,7 +403,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
     try { if(!(navigator.sendBeacon && navigator.sendBeacon(API, cuerpo))) fetch(API, {method:'POST', mode:'no-cors', keepalive:true, body:cuerpo}); } catch(e) {}
   }
   if(codigo) document.getElementById('aviso-registro').hidden = false;
-  document.querySelectorAll('.cierre .btn').forEach(function(b){ b.addEventListener('click', function(){ avisa('contacto', b.classList.contains('oro') ? 'WhatsApp' : 'Correo'); }); });
+  document.querySelectorAll('.icono[data-canal]').forEach(function(b){ b.addEventListener('click', function(){ avisa('contacto', b.getAttribute('data-canal')); }); });
   // remitente: &de=Nombre firma la carta y aparece en el sobre
   var de = (q.get('de') || '').replace(/[<>]/g,'').trim().slice(0,60);
   if(de){
@@ -558,5 +569,6 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   if(q.has('abierto')) { intro.classList.add('flipped','open'); }
 })();
 </script>
+<script src="js/final.js?v=1"></script>
 </body>
 </html>
