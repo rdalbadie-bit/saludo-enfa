@@ -1,5 +1,5 @@
 /* ---------- gran final 2027 ---------- */
-.final{background:#061231;color:#fdf8ec;text-align:center}
+.gran-final{background:#061231;color:#fdf8ec;text-align:center}
 .escena{position:relative;max-width:min(480px,calc(100vh * .5625));max-width:min(480px,calc(100svh * .5625));margin:0 auto;aspect-ratio:9/16;overflow:hidden;container-type:inline-size;
   background:radial-gradient(ellipse 80% 40% at 50% 66%,#173f86 0,transparent 100%),radial-gradient(ellipse 120% 70% at 50% 35%,#0d2a63 0,#061231 75%,#040c22 100%)}
 .escena>*{position:absolute;pointer-events:none}
@@ -18,9 +18,9 @@
 .frase1,.frase2,.saludo,.sello{opacity:0;transform:translateY(12px);filter:brightness(2.2) blur(3px);transition:opacity 1s,transform 1s,filter 1.4s}
 .escena.f2 .frase1,.escena.f3 .frase2,.escena.f4 .saludo,.escena.f5 .sello{opacity:1;transform:none;filter:none}
 .respaldo{display:none}
-.final.estatico .escena{aspect-ratio:auto}
-.final.estatico .escena>*{display:none}
-.final.estatico .escena .respaldo{display:block;position:static;width:100%;height:auto}
+.gran-final.estatico .escena{aspect-ratio:auto}
+.gran-final.estatico .escena>*{display:none}
+.gran-final.estatico .escena .respaldo{display:block;position:static;width:100%;height:auto}
 
 .final-pie{padding:40px 24px 36px;background:linear-gradient(180deg,#061231,var(--navy))}
 .final-pie h2{font:italic 600 1.55rem/1.25 var(--serif);color:#fdf8ec}
