@@ -203,7 +203,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 .red circle:nth-of-type(3n){animation-delay:-1.4s}
 .polvo{width:4px;height:4px;border-radius:50%;background:#ffe29a;box-shadow:0 0 8px 2px rgba(255,190,60,.8);opacity:0;animation:sube linear infinite}
 @keyframes sube{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
-.reflejo{inset:0;background:url(img/portada2027.jpg) 0 0/100% 100%;clip-path:inset(33% 25% 58.5% 27%);filter:brightness(1.9) saturate(1.15);-webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%);mask-image:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:barre 3.6s ease-in-out infinite}
+.reflejo{inset:0;background:url(img/portada2027.jpg) 0 0/100% 100%;clip-path:inset(33% 25% 58.5% 27%);filter:brightness(.95) contrast(2.8);mix-blend-mode:screen;-webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%);mask-image:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:barre 3.6s ease-in-out infinite}
 @keyframes barre{0%{-webkit-mask-position:100% 0;mask-position:100% 0}70%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
 @media (prefers-reduced-motion:reduce){.polvo,.reflejo,.red path{display:none}.caja-luz,.luz{opacity:.4}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
