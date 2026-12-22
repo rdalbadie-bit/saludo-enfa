@@ -430,6 +430,37 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
     setInterval(function(){ if(visible()) estalla(); }, 2200);
   })();
 
+  // contador rápido en las cifras del año, al llegar a la sección
+  (function(){
+    var caja = document.querySelector('.nums');
+    if(!caja || !window.IntersectionObserver) return;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cifras = [].map.call(caja.querySelectorAll('b'), function(b){
+      var partes = b.textContent.match(/^([\d.]+)(.*)$/);
+      return partes && { el: b, fin: +partes[1].replace(/\./g,''), cola: partes[2] };
+    }).filter(Boolean);
+    function pinta(avance){
+      cifras.forEach(function(c){
+        var v = String(Math.round(c.fin * avance)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+        c.el.textContent = v + c.cola;
+      });
+    }
+    pinta(0);
+    var reloj = null;
+    new IntersectionObserver(function(vistas){
+      var v = vistas[vistas.length-1];
+      // vuelve a contar cada vez que la sección reaparece
+      if(!v.isIntersecting){ clearInterval(reloj); reloj = null; pinta(0); return; }
+      if(reloj || document.body.classList.contains('locked')) return;
+      var inicio = Date.now();
+      reloj = setInterval(function(){
+        var p = Math.min(1, (Date.now() - inicio) / 1600);
+        pinta(1 - Math.pow(1 - p, 3));
+        if(p === 1) clearInterval(reloj);
+      }, 30);
+    }, { threshold: 0.4 }).observe(caja);
+  })();
+
   // estrellas en el fondo del sobre
   var intro0 = $('intro');
   for(var j=0;j<34;j++){ var t=document.createElement('i'); t.className='star'; t.style.left=(Math.random()*100)+'%'; t.style.top=(Math.random()*100)+'%'; t.style.animationDelay=(Math.random()*3.4)+'s'; intro0.appendChild(t); }
