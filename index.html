@@ -68,6 +68,8 @@ img{max-width:100%;display:block}
 .flap{position:absolute;left:0;top:0;width:100%;height:58%;background:var(--paper2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:4;transition:transform .8s cubic-bezier(.5,0,.2,1),z-index 0s .35s;backface-visibility:visible}
 .flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(150,120,40,.12))}
 .seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:6;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f6e27a,var(--gold) 55%,#8c7116);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.18);font:italic 600 1.7rem/1 var(--serif);color:var(--navy);transition:opacity .4s,transform .4s;animation:pulso 2.2s ease-in-out infinite}
+.seal{width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;background:#fffdf7;border:3px solid var(--gold)}
+.seal img{width:46px;height:46px;object-fit:contain}
 @keyframes pulso{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 0 0 rgba(232,207,69,.55)}50%{box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 0 14px rgba(232,207,69,0)}}
 .pista{font:600 .74rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);opacity:.9;transition:opacity .4s}
 .intro.open .seal{opacity:0;transform:scale(.6);animation:none;pointer-events:none}
@@ -177,7 +179,7 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
         <div class="letter"><small>Felices Fiestas</small><strong>Un próspero 2027</strong></div>
         <div class="front"></div>
         <div class="flap"></div>
-        <div class="seal" aria-hidden="true">E</div>
+        <div class="seal" aria-hidden="true"><img src="img/isotipo.png" alt=""></div>
       </div>
       <!-- frente: destinatario -->
       <div class="face frente">
