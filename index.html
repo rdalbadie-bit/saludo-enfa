@@ -163,6 +163,26 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
 
 .rev{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rev.in{opacity:1;transform:none}
+/* ---------- portada festiva ---------- */
+.hero{padding-top:66px}
+.hero>.deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.luces{position:absolute;top:0;left:0;right:0;height:46px}
+.luces svg{width:100%;height:30px;display:block}
+.foco{position:absolute;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:foco 1.4s ease-in-out infinite}
+.foco::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;background:#8c7116;border-radius:2px}
+@keyframes foco{0%,100%{opacity:.35;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.3)}}
+.bola{position:absolute;top:0;width:2px;height:var(--l);background:linear-gradient(var(--gold2),rgba(232,207,69,.35));transform-origin:50% 0;animation:columpio 3.6s ease-in-out infinite alternate}
+.bola::after{content:"";position:absolute;left:50%;top:100%;width:var(--d);height:var(--d);margin-left:calc(var(--d) / -2);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,var(--c) 34%,#3a0d0d 130%);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+@keyframes columpio{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.copo{position:absolute;top:-20px;color:#fff;font-style:normal;line-height:1;animation:nieva linear infinite;will-change:transform}
+@keyframes nieva{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+.chispa{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 1px var(--c);animation:estalla 1.3s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes estalla{0%{opacity:1;transform:translate(0,0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 26px)) scale(.4)}}
+.hero h1{animation:late 3.2s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.hero h1 span{background:linear-gradient(100deg,#c9a832 20%,#fff6b8 40%,#e8cf45 55%,#c9a832 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 3.2s linear infinite}
+@keyframes brillo{from{background-position:120% 0}to{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.copo,.chispa{display:none}.hero h1 span{color:var(--gold2);background:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
 </head>
@@ -367,6 +387,54 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
   // estrellas
   var hero = $('hero');
   for(var i=0;i<26;i++){ var s=document.createElement('i'); s.className='star'; s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%'; s.style.animationDelay=(Math.random()*3.4)+'s'; s.style.transform='scale('+(.6+Math.random())+')'; hero.appendChild(s); }
+
+  // portada festiva: luces, adornos, nieve y fuegos artificiales
+  (function(){
+    var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var deco = document.createElement('div'); deco.className = 'deco'; deco.setAttribute('aria-hidden','true'); hero.appendChild(deco);
+    var colores = ['#ffd84d','#ff5a4f','#4fd87a','#ffffff','#6fc3ff'];
+    function crea(clase, padre){ var e = document.createElement('i'); e.className = clase; padre.appendChild(e); return e; }
+
+    var luces = crea('luces', deco);
+    luces.innerHTML = '<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M0 4 Q50 30 100 4 T200 4 T300 4 T400 4" fill="none" stroke="#2f7a4a" stroke-width="2.5"/></svg>';
+    for(var i=0;i<16;i++){
+      var x = (i + .5) / 16, tramo = (x * 4) % 1, f = crea('foco', luces);
+      f.style.left = (x*100) + '%'; f.style.top = (6 + 52 * tramo * (1 - tramo)) + 'px';
+      f.style.setProperty('--c', colores[i % colores.length]); f.style.animationDelay = (i % 4) * .35 + 's';
+    }
+
+    [['7%','78px','30px','#e0433b',0],['17%','44px','22px','#e8cf45',-1.2],['83%','52px','24px','#2fa866',-.6],['93%','96px','34px','#e0433b',-1.8]].forEach(function(b){
+      var e = crea('bola', deco); e.style.left = b[0]; e.style.setProperty('--l', b[1]); e.style.setProperty('--d', b[2]); e.style.setProperty('--c', b[3]); e.style.animationDelay = b[4] + 's';
+    });
+
+    if(quieto) return;
+
+    for(var k=0;k<34;k++){
+      var c = crea('copo', deco), dur = 7 + Math.random()*9;
+      c.textContent = k % 3 ? '•' : '❄';
+      c.style.left = (Math.random()*100) + '%'; c.style.fontSize = (7 + Math.random()*13) + 'px'; c.style.opacity = .35 + Math.random()*.6;
+      c.style.setProperty('--dx', (Math.random()*90 - 45) + 'px');
+      c.style.animationDuration = dur + 's'; c.style.animationDelay = (-Math.random()*dur) + 's';
+    }
+
+    function estalla(){
+      var x = 12 + Math.random()*76, y = 90 + Math.random()*230, color = colores[Math.floor(Math.random()*colores.length)];
+      for(var i=0;i<20;i++){
+        var s = crea('chispa', deco), a = i / 20 * Math.PI * 2, r = 36 + Math.random()*46;
+        s.style.left = x + '%'; s.style.top = y + 'px'; s.style.setProperty('--c', color);
+        s.style.setProperty('--x', Math.cos(a)*r + 'px'); s.style.setProperty('--y', Math.sin(a)*r + 'px');
+        setTimeout(function(e){ e.remove(); }, 1400, s);
+      }
+    }
+    function visible(){ return !document.hidden && !document.body.classList.contains('locked') && window.scrollY < hero.offsetHeight * .7; }
+    var antes = false;
+    setInterval(function(){
+      var ahora = visible();
+      if(ahora && !antes){ estalla(); setTimeout(estalla, 250); setTimeout(estalla, 550); }
+      antes = ahora;
+    }, 300);
+    setInterval(function(){ if(visible()) estalla(); }, 2200);
+  })();
 
   // estrellas en el fondo del sobre
   var intro0 = $('intro');
