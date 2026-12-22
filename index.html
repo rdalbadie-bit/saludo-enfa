@@ -443,13 +443,6 @@ body.final .demo,body.final .ejemplo,body.final .nota{display:none}
       g.style.animationDuration = t + 's'; g.style.animationDelay = (-Math.random()*t) + 's';
     }
 
-    for(var k=0;k<16;k++){
-      var c = crea('copo', deco), dur = 7 + Math.random()*9;
-      c.textContent = k % 3 ? '•' : '❄';
-      c.style.left = (Math.random()*100) + '%'; c.style.fontSize = (7 + Math.random()*13) + 'px'; c.style.opacity = .35 + Math.random()*.6;
-      c.style.setProperty('--dx', (Math.random()*90 - 45) + 'px');
-      c.style.animationDuration = dur + 's'; c.style.animationDelay = (-Math.random()*dur) + 's';
-    }
 
     function estalla(){
       var x = 8 + Math.random()*84, y = hero.offsetHeight * (.04 + Math.random()*.28), color = colores[Math.floor(Math.random()*colores.length)];
